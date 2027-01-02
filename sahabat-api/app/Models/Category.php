@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Report;
 
 class Category extends Model
 {
@@ -20,5 +21,10 @@ class Category extends Model
         return [
             'is_active' => 'boolean',
         ];
+    }
+
+    public function reports()
+    {
+        return $this->hasMany(Report::class, 'category_id');
     }
 }
