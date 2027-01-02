@@ -31,7 +31,12 @@ class Report extends Model
             'is_anonymous' => 'boolean',
         ];
     }
-
+    
+    public function student()
+    {
+        return $this->belongsTo(User::class, 'student_id');
+    }
+    
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');

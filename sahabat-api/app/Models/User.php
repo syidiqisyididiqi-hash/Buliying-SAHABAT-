@@ -30,6 +30,11 @@ class User extends Authenticatable
         'password',
     ];
 
+    public function reports()
+    {
+        return $this->hasMany(Report::class, 'student_id');
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *
